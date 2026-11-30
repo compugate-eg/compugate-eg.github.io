@@ -29,9 +29,7 @@
 <h1>قائمة أسعار Compugate</h1>
 <p class="note">الأسعار بالجنيه المصري. اسأل عن التوفر قبل ما تيجي.</p>
 
-<h2>الأجهزة</h2><div id="devices"></div>
-<h2>لابتوبات مستعملة</h2><div id="used"></div>
-<h2>لابتوبات جديدة</h2><div id="new"></div>
+<h2>لابات</h2><div id="laptops"></div>
 <h2>إكسسوارات وقطع</h2><div id="parts"></div>
 
 <h2>المحل</h2>
@@ -61,9 +59,7 @@
 <script>
 // Edit only this block to change the list. Each item: {name, detail, price}
 const DATA = {
- devices: [{"name": "Dell Latitude 5520", "detail": "I5-11/8/256", "price": "14,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5520"}, {"name": "Dell Latitude 5530", "detail": "I5-12/8/256", "price": "16,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5530"}, {"name": "Dell Latitude 5540", "detail": "I5-13/8/256", "price": "19,000 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5540"}, {"name": "Dell Latitude 5510", "detail": "I5-10/8/256", "price": "12,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5510"}, {"name": "Dell Latitude 5590", "detail": "I5-8/8/256", "price": "11,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5590"}, {"name": "Dell Latitude 7390", "detail": "I5-8/8/256", "price": "8,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+7390"}],
-  used: [],
-  new: [],
+ laptops: [{"name": "Dell Latitude 5520", "detail": "I5-11/8/256", "price": "14,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5520"}, {"name": "Dell Latitude 5530", "detail": "I5-12/8/256", "price": "16,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5530"}, {"name": "Dell Latitude 5540", "detail": "I5-13/8/256", "price": "19,000 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5540"}, {"name": "Dell Latitude 5510", "detail": "I5-10/8/256", "price": "12,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5510"}, {"name": "Dell Latitude 5590", "detail": "I5-8/8/256", "price": "11,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+5590"}, {"name": "Dell Latitude 7390", "detail": "I5-8/8/256", "price": "8,500 ج", "whatsappUrl": "https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D8%A7%D9%88%D8%B2+%D8%A3%D8%B3%D8%A3%D9%84+%D8%B9%D9%86+Dell+Latitude+7390"}],
   parts: []
 };
 
