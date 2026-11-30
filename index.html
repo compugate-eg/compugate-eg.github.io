@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>قائمة أسعار Compugate</title>
+<style>
+  body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0;background:#f7f5f3;color:#251f21}
+  main{max-width:720px;margin:0 auto;padding:24px 16px 48px;background:#fff;min-height:100vh}
+  h1{font-size:28px;margin:8px 0}
+  h2{font-size:20px;margin:32px 0 8px;border-bottom:1px solid #eae9ea;padding-bottom:6px}
+  .note{color:#585254}
+  .row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eae9ea}
+  .row b{display:block}
+  .row small{color:#585254}
+  .price{font-weight:600;white-space:nowrap;color:#2f7a68}
+  .empty{color:#8a8587;padding:12px 0}
+  dl{margin:0}dt{color:#585254;margin-top:12px}dd{margin:2px 0 0;font-weight:600}
+  a.wa{display:inline-block;margin-top:16px;padding:12px 18px;background:#1f8a4c;color:#fff;border-radius:6px;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+<h1>قائمة أسعار Compugate</h1>
+<p class="note">الأسعار بالجنيه المصري. اسأل عن التوفر قبل ما تيجي.</p>
+
+<h2>لابتوبات مستعملة</h2><div id="used"></div>
+<h2>لابتوبات جديدة</h2><div id="new"></div>
+<h2>إكسسوارات وقطع</h2><div id="parts"></div>
+
+<h2>المحل</h2>
+<dl>
+  <dt>العنوان</dt><dd>18 ش البستان، مول البستان، الدور التاني</dd>
+  <dt>التليفون</dt><dd dir="ltr" style="text-align:right">01283893627</dd>
+  <dt>السبت إلى الخميس</dt><dd>12 ظهرًا إلى 10 مساءً</dd>
+  <dt>الجمعة</dt><dd>2 ظهرًا إلى 10 مساءً</dd>
+</dl>
+<a class="wa" href="https://wa.me/201283893627">كلمنا على واتساب</a>
+<p class="note">الأسعار ممكن تتغير.</p>
+</main>
+<script>
+// Edit only this block to change the list. Each item: {name, detail, price}
+const DATA = {
+  used: [],
+  new: [],
+  parts: []
+};
+for (const key in DATA) {
+  const el = document.getElementById(key);
+  if (!DATA[key].length) { el.innerHTML = '<div class="empty">قريبًا</div>'; continue; }
+  el.innerHTML = DATA[key].map(i =>
+    '<div class="row"><div><b>' + i.name + '</b><small>' + (i.detail || '') + '</small></div><div class="price">' + i.price + '</div></div>'
+  ).join('');
+}
+</script>
+</body>
+</html>
