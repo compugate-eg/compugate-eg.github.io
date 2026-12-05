@@ -121,30 +121,31 @@ function guideCard(box,label,it){
  const text=document.createElement('div');const name=document.createElement('b');name.textContent=it.name;text.append(name);
  const specs=document.createElement('ul');specs.className='specs';
  specLines(it).forEach(t=>{const li=document.createElement('li');li.textContent=t;specs.append(li);});text.append(specs);
- if(it.whatsappUrl){const link=document.createElement('a');link.href=it.whatsappUrl;link.className='item-link';link.textContent='اسأل عن الجهاز على واتساب';text.append(link);}
+ if(it.whatsappUrl){const link=document.createElement('a');link.href=withBudget(it.whatsappUrl);link.dataset.base=it.whatsappUrl;link.className='item-link';link.textContent='اسأل عن الجهاز على واتساب';text.append(link);}
  const price=document.createElement('div');price.className='price';price.textContent=it.price;row.append(text,price);box.append(row);
 }
 const guideIntro={
  office:'كل اللابات المعروضة فيها معالج Core i5 و8 جيجا رام وهارد SSD NVMe، وده مناسب جدًا لمايكروسوفت أوفيس والمستندات والإيميل والتصفح.',
  study:'كل اللابات المعروضة فيها معالج Core i5 و8 جيجا رام وهارد SSD NVMe، وده مناسب للدراسة والمحاضرات وكتابة الملفات. لو دراستك فيها برامج هندسة أو تصميم، اختار «مونتاج وتصميم وألعاب».'
 };
-const shopWa='https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A8%D8%AF%D9%88%D8%B1+%D8%B9%D9%84%D9%89+%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8+%D9%84%D9%84%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC+%D8%A3%D9%88+%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A3%D9%88+%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8';
+const shopWa='https://wa.me/201283893627?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A8%D8%AF%D9%88%D8%B1+%D8%B9%D9%84%D9%89+%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8+%D9%84%D9%84%D9%85%D9%88%D9%86%D8%AA%D8%A7%D8%AC+%D8%A3%D9%88+%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85+%D8%A3%D9%88+%D8%A7%D9%84%D8%A3%D9%84%D8%B9%D8%A7%D8%A8';const withBudget=u=>{const b=parseInt((document.getElementById('budget').value||'').replace(/[^0-9]/g,''),10)||0;return b?u+encodeURIComponent('، ميزانيتي حوالي '+b+' جنيه'):u;};
 document.querySelectorAll('[data-use]').forEach(button=>button.onclick=()=>{document.querySelectorAll('[data-use]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));const use=button.dataset.use;const box=document.getElementById('advice');box.replaceChildren();
  if(use==='heavy'){
   const h=document.createElement('h2');h.textContent='قولنا البرامج أو الألعاب';
   const p=document.createElement('p');p.textContent='المونتاج والتصميم والألعاب بتختلف حسب البرنامج أو اللعبة ومتطلباتها، وبيانات القايمة (المعالج والرام والهارد) لوحدها مش كفاية للحكم. ابعتلنا البرامج أو الألعاب اللي محتاجها على واتساب وهنرشحلك من المعروض.';
-  const link=document.createElement('a');link.href=shopWa;link.className='item-link';link.textContent='اسأل المحل على واتساب';
+  const link=document.createElement('a');link.href=withBudget(shopWa);link.dataset.base=shopWa;link.className='item-link';link.textContent='اسأل المحل على واتساب';
   box.append(h,p,link);return;
  }
  if(!DATA.laptops.length){const p=document.createElement('p');p.textContent='مفيش لابات معروضة دلوقتي. اسأل المحل عن المتاح.';box.append(p);return;}
  const budget=parseInt((document.getElementById('budget').value||'').replace(/[^0-9]/g,''),10)||0;
  const pool=budget?DATA.laptops.filter(i=>numPrice(i)<=budget):DATA.laptops;
- if(!pool.length){const p=document.createElement('p');p.textContent='مفيش جهاز معروض جوه الميزانية دي دلوقتي. اسأل المحل على واتساب، ممكن يوصل جهاز يناسبك.';const link=document.createElement('a');link.href=shopWa;link.className='item-link';link.textContent='اسأل المحل على واتساب';box.append(p,link);return;}
+ if(!pool.length){const p=document.createElement('p');p.textContent='مفيش جهاز معروض جوه الميزانية دي دلوقتي. اسأل المحل على واتساب، ممكن يوصل جهاز يناسبك.';const link=document.createElement('a');link.href=withBudget(shopWa);link.dataset.base=shopWa;link.className='item-link';link.textContent='اسأل المحل على واتساب';box.append(p,link);return;}
  const p=document.createElement('p');p.textContent=guideIntro[use];box.append(p);
  const cheap=cheapest(pool),fresh=newest(pool);
  guideCard(box,budget?'أوفر اختيار جوه ميزانيتك':'أوفر اختيار',cheap);
  if(fresh!==cheap){const h=document.createElement('h2');h.textContent='عاوز جيل أحدث؟';const note=document.createElement('p');note.textContent='مش ضروري للاستخدام ده، بس لو حابب:';box.append(h,note);guideCard(box,'',fresh);}
 });
+document.getElementById('budget').addEventListener('input',()=>{document.querySelectorAll('a[data-base]').forEach(a=>{a.href=withBudget(a.dataset.base);});});
 function route(){const key=['prices','compare','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'prices';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==key);document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 window.addEventListener('hashchange',route);route();
 </script></body></html>
