@@ -32,6 +32,12 @@
 a.map{display:inline-block;margin:8px 0 0;padding:12px 18px;border:1px solid #2f7a68;color:#245f51;border-radius:6px;text-decoration:none;background:#fff}
 .sticky-wa{position:fixed;bottom:16px;left:16px;z-index:50;display:flex;align-items:center;gap:8px;padding:14px 20px;background:#1f8a4c;color:#fff;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 main{padding-bottom:96px!important}
+.cfg{margin-top:12px;border-top:1px solid #eae9ea;padding-top:10px}
+.cfg p{margin:0 0 8px;color:#585254;font-size:14px}
+.cfg label{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:8px 10px;min-height:44px;border:1px solid #d9d4d1;border-radius:8px;background:#fff;font-size:15px;cursor:pointer}
+.cfg input{display:inline-block;width:20px;height:20px;min-height:0;margin:0;flex:0 0 auto}
+.cfg label.on{border-color:#2f7a68;background:#e8f3ee;color:#245f51;font-weight:600}
+.was{display:block;font-size:13px;color:#8a8587;font-weight:400;margin-top:2px;white-space:normal}
 </style>
 </head>
 <body>
@@ -88,6 +94,8 @@ const DATA = {
 const IMG=window.IMGDATA||{};
 const DIM={"Gen":[460,327],"5510":[460,320],"5520":[460,320],"5530":[460,320],"5540":[460,320],"5590":[460,320],"7390":[460,320],"G5":[460,320],"G6":[460,320],"3520":[460,320],"A1843":[460,143],"Mini":[460,218],"1534":[460,363],"2018":[460,320]};
 const specLines=i=>i.lines?i.lines:['معالج: '+(i.cpu||'Core i5')+'، الجيل '+i.gen,'رام: '+i.ram+' جيجا','هارد: SSD NVMe '+i.ssd+' جيجا'].concat(i.gpu?['كارت الشاشة: '+i.gpu]:[],i.screen?['مقاس الشاشة: '+i.screen+' بوصة']:[]);
+// Upgrade options, checked against each maker's own documentation. ram:1 only where the memory is a socketed module and the unit ships 8 GB. ssd:1 only where the drive is a replaceable M.2 module and the unit ships 256 GB.
+const UPG={"Dell Latitude 5520":{ram:1,ssd:1},"Dell Latitude 5530":{ram:1,ssd:1},"Dell Latitude 5540":{ram:1,ssd:1},"Dell Latitude 5510":{ram:1,ssd:1},"Dell Latitude 5590":{ram:1,ssd:1},"Dell Latitude 7390":{ram:1,ssd:1},"Dell Latitude 3520":{ram:1,ssd:1},"HP EliteBook 1040 G5":{ram:0,ssd:1},"HP EliteBook 1040 G6":{ram:0,ssd:1},"MacBook Pro 15 Touch Bar 2018":{ram:0,ssd:0}};
 for (const key in DATA) {
  const el=document.getElementById(key);
  if(!DATA[key].length){el.textContent='قريبًا';el.className='empty';continue;}
@@ -102,7 +110,26 @@ for (const key in DATA) {
   const specs=document.createElement('ul');specs.className='specs';
   specLines(item).forEach(t=>{const li=document.createElement('li');li.textContent=t;specs.append(li);});body.append(specs);
   if(!item.lines){const bd=document.createElement('span');bd.className='badge';bd.textContent='ضمان سنة';body.append(bd);}
-  if(item.whatsappUrl){const link=document.createElement('a');link.href=item.whatsappUrl;link.className='wa';link.textContent='اسأل عن الجهاز على واتساب';body.append(link);}
+  const link=item.whatsappUrl?(()=>{const a=document.createElement('a');a.href=item.whatsappUrl;a.className='wa';a.textContent='اسأل عن الجهاز على واتساب';return a;})():null;
+  const upg=key==='laptops'?UPG[item.name]:null;
+  if(upg&&(upg.ram||upg.ssd)){
+   const cfg=document.createElement('div');cfg.className='cfg';
+   const hp=document.createElement('p');hp.textContent='تقدر تزوّد الجهاز قبل ما تاخده:';cfg.append(hp);
+   const baseP=parseInt((item.price||'').replace(/[^0-9]/g,''),10)||0;
+   const was=document.createElement('span');was.className='was';
+   const boxes=[];
+   const add=(part,extra)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.part=part;const s=document.createElement('span');s.textContent=part+' (+'+extra.toLocaleString('en-US')+' ج)';l.append(cb,s);cfg.append(l);boxes.push({cb:cb,l:l,extra:extra});};
+   if(upg.ram)add('رام 16 جيجا',2000);
+   if(upg.ssd)add('هارد 512 جيجا',1500);
+   const upd=()=>{let t=baseP;const parts=[];boxes.forEach(b=>{b.l.classList.toggle('on',b.cb.checked);if(b.cb.checked){t+=b.extra;parts.push(b.cb.dataset.part);}});
+    if(parts.length){price.textContent=t.toLocaleString('en-US')+' ج ';price.append(was);was.textContent='بدل '+item.price;}
+    else{price.textContent=item.price;}
+    if(link){link.href=item.whatsappUrl+(parts.length?encodeURIComponent('، وعايز تزويد '+parts.join(' و ')):'');}
+   };
+   boxes.forEach(b=>{b.cb.onchange=upd;});
+   body.append(cfg);
+  }
+  if(link)body.append(link);
   card.append(body);
   if(IMG[model]){const n=document.createElement('p');n.className='imgnote';n.style.padding='0 14px 12px';n.textContent=item.imgnote||'الصورة توضيحية من الشركة المصنعة. الأجهزة مستعملة وشكل الجهاز الفعلي ممكن يختلف.';card.append(n);}
   el.append(card);
