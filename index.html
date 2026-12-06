@@ -107,8 +107,8 @@ for (const key in DATA) {
   const top=document.createElement('div');top.className='top';
   const name=document.createElement('b');name.textContent=item.name;
   const price=document.createElement('div');price.className='price';price.textContent=item.price||'اسأل عن السعر';top.append(name,price);body.append(top);
-  const specs=document.createElement('ul');specs.className='specs';
-  specLines(item).forEach(t=>{const li=document.createElement('li');li.textContent=t;specs.append(li);});body.append(specs);
+  const specs=document.createElement('ul');specs.className='specs';const lis=[];
+  specLines(item).forEach(t=>{const li=document.createElement('li');li.textContent=t;specs.append(li);lis.push(li);});body.append(specs);
   if(!item.lines){const bd=document.createElement('span');bd.className='badge';bd.textContent='ضمان سنة';body.append(bd);}
   const link=item.whatsappUrl?(()=>{const a=document.createElement('a');a.href=item.whatsappUrl;a.className='wa';a.textContent='اسأل عن الجهاز على واتساب';return a;})():null;
   const upg=key==='laptops'?UPG[item.name]:null;
@@ -117,11 +117,16 @@ for (const key in DATA) {
    const hp=document.createElement('p');hp.textContent='تقدر تزوّد الجهاز قبل ما تاخده:';cfg.append(hp);
    const baseP=parseInt((item.price||'').replace(/[^0-9]/g,''),10)||0;
    const was=document.createElement('span');was.className='was';
+   const ramLi=lis.find(l=>l.textContent.indexOf('رام: ')===0),ssdLi=lis.find(l=>l.textContent.indexOf('هارد: ')===0);
+   const ramBase=ramLi?ramLi.textContent:'',ssdBase=ssdLi?ssdLi.textContent:'';
    const boxes=[];
-   const add=(part,extra)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.part=part;const s=document.createElement('span');s.textContent=part;l.append(cb,s);cfg.append(l);boxes.push({cb:cb,l:l,extra:extra});};
-   if(upg.ram)add('رام 16 جيجا',2000);
-   if(upg.ssd)add('هارد 512 جيجا',1500);
-   const upd=()=>{let t=baseP;const parts=[];boxes.forEach(b=>{b.l.classList.toggle('on',b.cb.checked);if(b.cb.checked){t+=b.extra;parts.push(b.cb.dataset.part);}});
+   const add=(part,extra,kind)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.part=part;const s=document.createElement('span');s.textContent=part;l.append(cb,s);cfg.append(l);boxes.push({cb:cb,l:l,extra:extra,kind:kind});};
+   if(upg.ram)add('رام 16 جيجا',2000,'ram');
+   if(upg.ssd)add('هارد 512 جيجا',1500,'ssd');
+   const upd=()=>{let t=baseP;const parts=[];boxes.forEach(b=>{b.l.classList.toggle('on',b.cb.checked);
+    if(b.kind==='ram'&&ramLi)ramLi.textContent=b.cb.checked?ramBase.split(String(item.ram)).join('16'):ramBase;
+    if(b.kind==='ssd'&&ssdLi)ssdLi.textContent=b.cb.checked?ssdBase.split(String(item.ssd)).join('512'):ssdBase;
+    if(b.cb.checked){t+=b.extra;parts.push(b.cb.dataset.part);}});
     if(parts.length){price.textContent=t.toLocaleString('en-US')+' ج ';price.append(was);was.textContent='بدل '+item.price;}
     else{price.textContent=item.price;}
     if(link){link.href=item.whatsappUrl+(parts.length?encodeURIComponent('، وعايز تزويد '+parts.join(' و ')):'');}
