@@ -118,7 +118,7 @@ for (const key in DATA) {
    const baseP=parseInt((item.price||'').replace(/[^0-9]/g,''),10)||0;
    const was=document.createElement('span');was.className='was';
    const boxes=[];
-   const add=(part,extra)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.part=part;const s=document.createElement('span');s.textContent=part+' (+'+extra.toLocaleString('en-US')+' ج)';l.append(cb,s);cfg.append(l);boxes.push({cb:cb,l:l,extra:extra});};
+   const add=(part,extra)=>{const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.dataset.part=part;const s=document.createElement('span');s.textContent=part;l.append(cb,s);cfg.append(l);boxes.push({cb:cb,l:l,extra:extra});};
    if(upg.ram)add('رام 16 جيجا',2000);
    if(upg.ssd)add('هارد 512 جيجا',1500);
    const upd=()=>{let t=baseP;const parts=[];boxes.forEach(b=>{b.l.classList.toggle('on',b.cb.checked);if(b.cb.checked){t+=b.extra;parts.push(b.cb.dataset.part);}});
