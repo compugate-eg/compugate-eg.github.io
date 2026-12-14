@@ -3,6 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2f7a68">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Compugate">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>قائمة أسعار Compugate</title>
 <style>
   body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;margin:0;background:#f7f5f3;color:#251f21}
@@ -184,4 +193,11 @@ document.querySelectorAll('[data-use]').forEach(button=>button.onclick=()=>{docu
 const sw=document.querySelector('.sticky-wa');if(sw)sw.dataset.base=sw.getAttribute('href');document.getElementById('budget').addEventListener('input',()=>{document.querySelectorAll('a[data-base]').forEach(a=>{a.href=withBudget(a.dataset.base);});});
 function route(){const key=['prices','compare','guide'].includes(location.hash.slice(1))?location.hash.slice(1):'prices';document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==key);document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});}
 window.addEventListener('hashchange',route);route();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script></body></html>
